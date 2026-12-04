@@ -1,0 +1,31 @@
+{
+  "name": "raneomik/nette-frankenphp-runtime",
+  "description": "\uD83C\uDFC3 Run a Nette application in FrankenPHP worker mode (or the classic request cycle) from one entry point",
+  "keywords": ["nette", "frankenphp", "worker", "runtime"],
+  "homepage": "https://github.com/raneomik/nette-frankenphp-runtime",
+  "license": "MIT",
+  "type": "library",
+  "require": {
+    "php": ">=8.3",
+    "nette/application": "^3.2",
+    "nette/di": "^3.2",
+    "tracy/tracy": "^2.10"
+  },
+  "require-dev": {
+    "nette/tester": "^2.5",
+    "phpstan/phpstan": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Raneomik\\NetteFrankenphp\\": "src/"
+    }
+  },
+  "scripts": {
+    "phpstan": "vendor/bin/phpstan analyse",
+    "test": "vendor/bin/tester tests -s",
+    "ci": ["@phpstan", "@test"]
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
