@@ -35,4 +35,4 @@ new Raneomik\NetteFrankenphp\RunnerFactory()
 
 ## License
 
-MIT
+[MIT](LICENSE)

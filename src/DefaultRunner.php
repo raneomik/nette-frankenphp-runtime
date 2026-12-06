@@ -15,7 +15,7 @@ final readonly class DefaultRunner
 	 * @param \Closure(): ApplicationBootstrap $bootstrap
 	 */
 	public function __construct(
-		private \Closure $bootstrap,
+	    private \Closure $bootstrap,
 	) {
     }
 

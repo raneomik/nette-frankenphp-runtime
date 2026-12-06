@@ -5,5 +5,4 @@ on:
 
 jobs:
   ci:
-    uses: raneomik/.github/.github/workflows/php-ci.yml@v1
-
+    uses: raneomik/ci/.github/workflows/php-ci.yml@v1
