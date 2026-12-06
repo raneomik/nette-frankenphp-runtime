@@ -27,7 +27,7 @@ Debugger::setLogger($logger);
 $exception = new RuntimeException('container cannot be compiled');
 
 ob_start();
-new ReflectionMethod(FrankenphpRunner::class, 'report')->invoke(null, $exception);
+(new ReflectionMethod(FrankenphpRunner::class, 'report'))->invoke(null, $exception);
 $output = (string) ob_get_clean();
 
 Assert::same([[$exception, ILogger::EXCEPTION]], $logger->logged);
