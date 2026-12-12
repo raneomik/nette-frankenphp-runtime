@@ -17,11 +17,12 @@ Your `Bootstrap` implements `Raneomik\NetteFrankenphp\ApplicationBootstrap`
 require __DIR__ . '/../vendor/autoload.php';
 
 new Raneomik\NetteFrankenphp\RunnerFactory()
-	->create($_SERVER['APP_RUNNER'] ?? 'nette', static fn () => new App\Bootstrap())
+	->create(static fn () => new App\Bootstrap())
 	->run();
 ```
 
-`APP_RUNNER=frankenphp` selects worker mode, anything else the classic cycle.
+Worker mode when FrankenPHP runs `index.php` as a worker (it sets `FRANKENPHP_WORKER`), the classic cycle otherwise.
+To force one: `->create($bootstrap, 'frankenphp')` or `'nette'`.
 
 ## What worker mode does
 
