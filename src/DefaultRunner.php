@@ -11,18 +11,18 @@ use Nette\Application\Application;
  */
 final readonly class DefaultRunner
 {
-	/**
-	 * @param \Closure(): ApplicationBootstrap $bootstrap
-	 */
-	public function __construct(
-	    private \Closure $bootstrap,
-	) {
+    /**
+     * @param \Closure(): ApplicationBootstrap $bootstrap
+     */
+    public function __construct(
+        private \Closure $bootstrap,
+    ) {
     }
 
-	public function run(): void
-	{
-		$bootstrap = ($this->bootstrap)();
-		$bootstrap->prepare();
-		$bootstrap->createContainer()->getByType(Application::class)->run();
-	}
+    public function run(): void
+    {
+        $bootstrap = ($this->bootstrap)();
+        $bootstrap->prepare();
+        $bootstrap->createContainer()->getByType(Application::class)->run();
+    }
 }

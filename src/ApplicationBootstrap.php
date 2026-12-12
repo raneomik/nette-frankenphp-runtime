@@ -11,15 +11,15 @@ use Nette\DI\Container;
  */
 interface ApplicationBootstrap
 {
-	public function isDebug(): bool;
+    public function isDebug(): bool;
 
-	/**
-	 * Once per process in production (worker mode), once per request in debug mode.
-	 */
-	public function prepare(): void;
+    /**
+     * Once per process in production (worker mode), once per request in debug mode.
+     */
+    public function prepare(): void;
 
-	/**
-	 * Called for every request: a Nette container is not meant to be shared between requests.
-	 */
-	public function createContainer(): Container;
+    /**
+     * Called for every request: a Nette container is not meant to be shared between requests.
+     */
+    public function createContainer(): Container;
 }

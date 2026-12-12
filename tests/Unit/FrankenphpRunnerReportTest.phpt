@@ -14,13 +14,13 @@ use Tracy\ILogger;
 require __DIR__ . '/../bootstrap.php';
 
 $logger = new class implements ILogger {
-	/** @var list<array{mixed, string}> */
-	public array $logged = [];
+    /** @var list<array{mixed, string}> */
+    public array $logged = [];
 
-	public function log(mixed $value, string $level = self::INFO): void
-	{
-		$this->logged[] = [$value, $level];
-	}
+    public function log(mixed $value, string $level = self::INFO): void
+    {
+        $this->logged[] = [$value, $level];
+    }
 };
 Debugger::setLogger($logger);
 

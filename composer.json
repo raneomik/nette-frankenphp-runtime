@@ -24,8 +24,11 @@
   },
   "scripts": {
     "phpstan": "vendor/bin/phpstan analyse",
-    "ecs": "vendor/bin/ecs -c .ecs.php --fix",
-    "rector": "vendor/bin/rector -c .rector.php",
+    "ecs": "vendor/bin/ecs check -c .ecs.php",
+    "ecs-fix": "vendor/bin/ecs check -c .ecs.php --fix",
+    "rector": "vendor/bin/rector -c .rector.php --dry-run",
+    "rector-fix": "vendor/bin/rector -c .rector.php",
+    "fix": ["@rector-fix", "@ecs-fix"],
     "test": "vendor/bin/tester tests -s",
     "test-coverage": "vendor/bin/tester tests -s",
     "ci": ["@rector","@ecs","@phpstan", "@test"]
