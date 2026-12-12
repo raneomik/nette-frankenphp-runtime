@@ -12,7 +12,7 @@
     "tracy/tracy": "^2.10"
   },
   "require-dev": {
-    "nette/tester": "^2.5",
+    "nette/tester": "^2.7",
     "phpstan/phpstan": "^2.0",
     "rector/rector": "^2.9",
     "symplify/easy-coding-standard": "^13.3"
@@ -23,15 +23,15 @@
     }
   },
   "scripts": {
+    "ci": ["@rector","@ecs","@phpstan", "@test"],
+    "fix": ["@rector-fix", "@ecs-fix"],
     "phpstan": "vendor/bin/phpstan analyse",
     "ecs": "vendor/bin/ecs check -c .ecs.php",
     "ecs-fix": "vendor/bin/ecs check -c .ecs.php --fix",
     "rector": "vendor/bin/rector -c .rector.php --dry-run",
     "rector-fix": "vendor/bin/rector -c .rector.php",
-    "fix": ["@rector-fix", "@ecs-fix"],
     "test": "vendor/bin/tester tests -s",
-    "test-coverage": "vendor/bin/tester tests -s",
-    "ci": ["@rector","@ecs","@phpstan", "@test"]
+    "test-coverage": "vendor/bin/tester tests -s"
   },
   "config": {
     "sort-packages": true
