@@ -10,3 +10,4 @@
 /.ecs.php export-ignore
 /.phpstan.neon export-ignore
 /.rector.php export-ignore
+/dresscode.neon export-ignore
