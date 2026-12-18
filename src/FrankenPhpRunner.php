@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Raneomik\NetteFrankenphp;
+namespace Raneomik\NetteFrankenPhp;
 
 use Nette\Application\Application;
 use Tracy\Debugger;
 
-final readonly class FrankenphpRunner
+final readonly class FrankenPhpRunner
 {
     private const int MAX_REQUESTS = 1000;
 
@@ -16,7 +16,8 @@ final readonly class FrankenphpRunner
      */
     public function __construct(
         private \Closure $bootstrap,
-    ) {}
+    ) {
+    }
 
     public function run(): void
     {
@@ -45,6 +46,9 @@ final readonly class FrankenphpRunner
         } while ($keepRunning && (-1 === $maxRequests || 0 < --$maxRequests));
     }
 
+    /**
+     * @return \Closure(): void
+     */
     private function productionHandler(ApplicationBootstrap $bootstrap): \Closure
     {
         $bootstrap->prepare();
@@ -91,6 +95,9 @@ final readonly class FrankenphpRunner
         (static fn (bool $logged) => require $template)(! $logFailure instanceof \Throwable);
     }
 
+    /**
+     * @return \Closure(): void
+     */
     private function developmentHandler(ApplicationBootstrap $bootstrap): \Closure
     {
         return static function () use ($bootstrap): void {

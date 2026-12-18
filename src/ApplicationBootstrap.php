@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Raneomik\NetteFrankenphp;
+namespace Raneomik\NetteFrankenPhp;
 
 use Nette\DI\Container;
 

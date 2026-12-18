@@ -12,14 +12,16 @@
     "tracy/tracy": "^2.10"
   },
   "require-dev": {
+    "nette/phpstan-rules": "^1.0",
     "nette/tester": "^2.7",
+    "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.0",
     "rector/rector": "^2.9",
     "symplify/easy-coding-standard": "^13.3"
   },
   "autoload": {
     "psr-4": {
-      "Raneomik\\NetteFrankenphp\\": "src/"
+      "Raneomik\\NetteFrankenPhp\\": "src/"
     }
   },
   "scripts": {
@@ -34,6 +36,9 @@
     "test-coverage": "vendor/bin/tester tests -s"
   },
   "config": {
-    "sort-packages": true
+    "sort-packages": true,
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    }
   }
 }

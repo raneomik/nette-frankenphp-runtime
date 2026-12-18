@@ -9,14 +9,14 @@ composer require raneomik/nette-frankenphp-runtime
 
 ## Usage
 
-Your `Bootstrap` implements `Raneomik\NetteFrankenphp\ApplicationBootstrap`
+Your `Bootstrap` implements `Raneomik\NetteFrankenPhp\ApplicationBootstrap`
 (`isDebug()`, `prepare()`, `createContainer()`), then:
 
 ```php
 // www/index.php
 require __DIR__ . '/../vendor/autoload.php';
 
-new Raneomik\NetteFrankenphp\RunnerFactory()
+new Raneomik\NetteFrankenPhp\RunnerFactory()
 	->create(static fn () => new App\Bootstrap())
 	->run();
 ```

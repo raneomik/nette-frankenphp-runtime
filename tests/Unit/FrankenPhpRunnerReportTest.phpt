@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-use Raneomik\NetteFrankenphp\FrankenphpRunner;
+use Raneomik\NetteFrankenPhp\FrankenPhpRunner;
 use Tester\Assert;
 use Tracy\Debugger;
 use Tracy\ILogger;
@@ -27,7 +27,7 @@ Debugger::setLogger($logger);
 $exception = new RuntimeException('container cannot be compiled');
 
 ob_start();
-(new ReflectionMethod(FrankenphpRunner::class, 'report'))->invoke(null, $exception);
+(new ReflectionMethod(FrankenPhpRunner::class, 'report'))->invoke(null, $exception);
 $output = (string) ob_get_clean();
 
 Assert::same([[$exception, ILogger::EXCEPTION]], $logger->logged);

@@ -9,6 +9,8 @@ return ECSConfig::configure()
     ->withPaths([
         __DIR__ . '/src',
         __DIR__ . '/tests',
+        __DIR__ . '/.ecs.php',
+        __DIR__ . '/.rector.php',
     ])
     // include *.php files in the root directory
     ->withRootFiles()
@@ -21,10 +23,10 @@ return ECSConfig::configure()
     // add sets - group of rules, from easiest to more complex ones
     // uncomment one, apply one, commit, PR, merge and repeat
     ->withPreparedSets(
-          spaces: true,
-          namespaces: true,
-          docblocks: true,
-          arrays: true,
-          comments: true,
+        arrays: true,
+        comments: true,
+        docblocks: true,
+        spaces: true,
+        namespaces: true,
     )
 ;
